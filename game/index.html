@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMUSH — the mash-up word game</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<main id="app" aria-live="polite">
+  <!-- Title / how-to-play screen -->
+  <section id="screen-title" class="screen" hidden>
+    <h1 class="title">SMUSH</h1>
+    <p class="tagline">Two words walk into a blender&hellip;</p>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>The twist:</strong> every answer is <strong>two words smushed into one</strong> — the front of the first word + the tail of the second.</li>
+        <li><strong>Example:</strong> <span class="chip">SMOKE</span> + <span class="chip">FOG</span> = <span class="chip answer">SMOG</span></li>
+        <li>You get <strong>5 blends</strong> per game and <strong>6 guesses</strong> per blend. Type a word and press <strong>Enter</strong>.</li>
+        <li>After each guess the letters light up: <span class="swatch right">green</span> = right letter, right spot; <span class="swatch close">amber</span> = in the answer, wrong spot; <span class="swatch wrong">grey</span> = not in the answer. The two bars show how much of each half you have found.</li>
+        <li>Score: <strong>100 points</strong> per solved blend, plus <strong>20 per guess you did not need</strong>.</li>
+      </ol>
+      <p class="controls"><strong>Controls:</strong> type on your keyboard, <strong>Enter</strong> to guess, <strong>Backspace</strong> to delete — or tap the on-screen keys with your mouse. <strong>Give up</strong> reveals the answer and moves on.</p>
+    </div>
+    <button id="btn-start" class="big-btn" type="button">Start game</button>
+    <p id="title-best" class="best"></p>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen" hidden>
+    <header class="topbar">
+      <span id="blend-label">Blend 1 of 5</span>
+      <span id="score-label">Score 0</span>
+      <span id="best-label">Best 0</span>
+    </header>
+    <div class="blend-card">
+      <div class="parents">
+        <span id="word-a" class="chip big">????</span><span class="plus">+</span><span id="word-b" class="chip big">????</span>
+      </div>
+      <p id="clue" class="clue"></p>
+      <p class="length-note"><span id="answer-length"></span> letters</p>
+    </div>
+    <div id="guesses" class="guesses" aria-label="Your guesses"></div>
+    <div class="blend-bars">
+      <div class="bar-row"><span class="bar-name">Front (<span id="bar-a-word"></span>)</span><div class="bar"><div id="bar-a-fill" class="bar-fill front"></div></div><span id="bar-a-text" class="bar-text"></span></div>
+      <div class="bar-row"><span class="bar-name">Tail (<span id="bar-b-word"></span>)</span><div class="bar"><div id="bar-b-fill" class="bar-fill tail"></div></div><span id="bar-b-text" class="bar-text"></span></div>
+    </div>
+    <p id="message" class="message" role="status"></p>
+    <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
+    <div class="play-buttons">
+      <button id="btn-giveup" class="small-btn" type="button">Give up</button>
+      <button id="btn-new" class="small-btn" type="button">New game</button>
+    </div>
+  </section>
+
+  <!-- Blend result panel (shown over the play screen) -->
+  <section id="screen-result" class="screen overlay" hidden>
+    <div class="panel">
+      <h2 id="result-title">Solved!</h2>
+      <p id="result-answer" class="result-answer"></p>
+      <p id="result-detail" class="result-detail"></p>
+      <button id="btn-next" class="big-btn" type="button">Next blend</button>
+    </div>
+  </section>
+
+  <!-- Final screen -->
+  <section id="screen-over" class="screen" hidden>
+    <h1 class="title small">Game over</h1>
+    <p id="final-score" class="final-score"></p>
+    <p id="final-blends" class="final-blends"></p>
+    <ol id="final-recap" class="recap"></ol>
+    <p id="final-best" class="best"></p>
+    <button id="btn-again" class="big-btn" type="button">Play again</button>
+  </section>
+</main>
+<p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
