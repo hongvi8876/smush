@@ -9,7 +9,7 @@
 // vendored make.fun library. Outside the grader's container,
 // MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -26,7 +26,15 @@ mkdirSync(outDir, { recursive: true });
 cpSync(join(repoDir, "game"), join(outDir, "game"), { recursive: true });
 const shots = join(repoDir, "screenshots");
 if (existsSync(shots)) {
-  cpSync(shots, join(outDir, "screenshots"), { recursive: true });
+  // Copy only the screenshots themselves: a dotfile such as .gitkeep must
+  // not reach the output folder, whose names have to be plain.
+  mkdirSync(join(outDir, "screenshots"), { recursive: true });
+  for (const name of readdirSync(shots)) {
+    if (name.startsWith(".")) continue;
+    cpSync(join(shots, name), join(outDir, "screenshots", name), {
+      recursive: true,
+    });
+  }
 }
 
 // The scorer's own caps: the text cap shapes the dossier's bytes, the rest
